@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית תזונה שבוע 3 - מטאבולי</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #fdf2f8;
+            color: #333;
+        }
+        .pink-bg { background-color: #ff85b2; }
+        .pink-text { color: #ff85b2; }
+        .green-bg { background-color: #a3d977; }
+        .green-text { color: #7cb342; }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(255, 133, 178, 0.08);
+            transition: transform 0.2s ease;
+        }
+        .card:hover { transform: translateY(-2px); }
+        .tab-active {
+            background-color: #ff85b2;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 133, 178, 0.3);
+        }
+        .macro-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 133, 178, 0.2);
+            backdrop-filter: blur(8px);
+        }
+        .water-highlight {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border: 2px solid #7dd3fc;
+        }
+        .metabolic-gradient {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe4ec 100%);
+            border: 2px solid #ffb6c1;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-right">
+
+    <!-- Header Section -->
+    <header class="max-w-2xl mx-auto text-center mb-8">
+        <img src="לוגו.png" alt="לוגו" class="mx-auto w-32 h-auto mb-4 drop-shadow-sm" onerror="this.src='https://via.placeholder.com/150?text=Logo'">
+        <h1 class="text-3xl font-black pink-text mb-1">תוכנית תזונה לשבוע 3</h1>
+        <p class="text-gray-500 font-medium italic">שבוע מטאבולי | CheerSpoons Style 🍒</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-xl mx-auto flex gap-2 mb-8 bg-white p-2 rounded-3xl shadow-sm border border-pink-100 overflow-x-auto scrollbar-hide">
+        <button onclick="showDay('training')" id="tab-training" class="flex-1 min-w-[100px] py-3 rounded-2xl text-sm md:text-lg font-bold transition-all tab-active">
+            יום אימון 🔥
+        </button>
+        <button onclick="showDay('rest')" id="tab-rest" class="flex-1 min-w-[100px] py-3 rounded-2xl text-sm md:text-lg font-bold text-gray-400 hover:bg-pink-50 transition-all">
+            יום מנוחה 🧘‍♀️
+        </button>
+        <button onclick="showDay('metabolic')" id="tab-metabolic" class="flex-1 min-w-[100px] py-3 rounded-2xl text-sm md:text-lg font-bold text-gray-400 hover:bg-pink-50 transition-all">
+            ארוחה מטאבולית ✨
+        </button>
+    </nav>
+
+    <!-- Summary Stats Section -->
+    <section id="stats-section" class="max-w-2xl mx-auto mb-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="macro-card p-3 rounded-2xl text-center">
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">קלוריות</p>
+            <p id="stat-calories" class="text-xl font-black pink-text">1,630</p>
+        </div>
+        <div class="macro-card p-3 rounded-2xl text-center">
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">חלבון</p>
+            <p id="stat-protein" class="text-xl font-black green-text">155 ג'</p>
+        </div>
+        <div class="macro-card p-3 rounded-2xl text-center">
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">פחמימות</p>
+            <p id="stat-carbs" class="text-xl font-black pink-text">175 ג'</p>
+        </div>
+        <div class="macro-card p-3 rounded-2xl text-center">
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">שומן</p>
+            <p id="stat-fat" class="text-xl font-black green-text">40 ג'</p>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="max-w-2xl mx-auto space-y-6">
+
+        <!-- Training Day Content -->
+        <div id="content-training" class="space-y-6">
+            <!-- Cocktail Box -->
+            <div class="card p-6 border-r-8 border-green-400">
+                <h2 class="text-xl font-bold green-text mb-3 flex items-center gap-2">
+                    <span>🥤</span> קוקטייל בוקר
+                </h2>
+                <p class="text-gray-700 leading-relaxed text-sm">מים פושרים + מיץ לימון + ½ כפית שום + 1 גר' מלח הימלאיה + 5 מ"ל חומץ תפוחים.</p>
+                <div class="mt-4 p-3 bg-green-50 rounded-xl border border-green-100 flex items-center gap-3">
+                    <span class="px-2 py-1 bg-green-400 text-white text-[10px] font-black rounded-lg uppercase tracking-wider">BOOST</span>
+                    <p class="text-xs italic font-medium">ויטמין סי (1000 מ"ג) + פרוביוטיקה + אלקטרוליטים</p>
+                </div>
+            </div>
+
+            <div class="card p-6">
+                <h3 class="text-lg font-black pink-text mb-4">ארוחה 1</h3>
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <p class="font-bold text-xs text-gray-400 mb-1 uppercase tracking-tighter italic">פחמימה - לבחור אופציה:</p>
+                        <p>• אופציה 1: 3 פריכיות אורז + 5 גר' דבש + 30 גר' אוכמניות.</p>
+                        <p>• אופציה 2: תפוח בינוני + 80 גר' אוכמניות.</p>
+                        <p>• אופציה 3: 2 אצבעות קינדר / 2 קוביות שוקולד מריר 70%.</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-xs text-gray-400 mb-1 uppercase tracking-tighter italic">חלבון:</p>
+                        <p>גביע קוטג' 3% / 3 פרוסות צהובה 5% + יוגורט ביו 0% / יוגורט מולר 2%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-6 border-r-8 border-pink-400">
+                <h3 class="text-lg font-black pink-text mb-3">ארוחה 2</h3>
+                <p class="text-sm leading-7 text-gray-700 italic">
+                    🍚 170 גר' אורז מבושל + 100 גר' ירקות (לקט קפוא/סלט).<br>
+                    🍗 120 גר' חזה עוף / דג לבן / טופו.<br>
+                    🥑 50 גר' אבוקדו / 16 שקדים טבעיים / 20 גר' טחינה גולמית או חמאת בוטנים טבעית.
+                </p>
+            </div>
+
+            <div class="card p-6 bg-pink-50 border-2 border-dashed border-pink-200">
+                <h3 class="text-lg font-black pink-text mb-3">לפני אימון (30-60 דק')</h3>
+                <div class="text-sm space-y-3 text-gray-700">
+                    <p>🍌 40 גר' פצפוצי אורז + 5 גר' דבש + חצי בננה + חלב (או 50 גר' דגני בוקר).</p>
+                    <p>🍫 10 גר' שוקולד מריר 70% / חמאת בוטנים טבעית / 8 שקדים.</p>
+                    <p class="font-black text-pink-600">☕ בוסט: קפה/אספרסו + 5 גר' קריאטין + מלח הימלאיה.</p>
+                </div>
+            </div>
+
+            <div class="card p-6 border-r-8 border-green-400">
+                <h3 class="text-lg font-black green-text mb-3">ארוחה אחרי אימון</h3>
+                <p class="text-sm leading-7 text-gray-700">
+                    🥣 50 גר' שיבולת שועל + 50 גר' אוכמניות + 50 גר' בננה.<br>
+                    💪 35 גר' אבקת חלבון / גביע יוגורט פרו + 10 גר' אבקה / קוטג' 1%.
+                </p>
+                <div class="mt-4 p-3 bg-pink-50/50 rounded-xl flex items-center gap-3">
+                    <span class="text-xl">⚡</span>
+                    <div>
+                        <p class="text-[10px] font-black text-pink-400 uppercase tracking-tighter italic">חיזוק מטאבולי</p>
+                        <p class="text-sm font-black text-pink-600">אצבע קינדר / קוביית שוקולד מריר 70%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-6">
+                <h3 class="text-lg font-black pink-text mb-4">ארוחה 3</h3>
+                <p class="text-sm leading-7 text-gray-700 italic">
+                    🥗 ירקות: תרד או פטריות + מלפפון + 8 שרי.<br>
+                    🍳 1 ביצה שלמה + 5 לבנים + 25 גר' אבוקדו / טחינה גולמית.
+                </p>
+            </div>
+        </div>
+
+        <!-- Rest Day Content -->
+        <div id="content-rest" class="hidden space-y-6">
+            <div class="card p-6">
+                <h3 class="text-lg font-black green-text mb-3">ארוחה 1</h3>
+                <p class="text-sm leading-7 text-gray-700 italic">
+                    🍍 2 פריכיות אורז + 60 גר' אוכמניות.<br>
+                    🥛 קוטג' 3% / 20 גר' אבקת חלבון + יוגורט ביו 1.7% / Muller 2% / משקה חלבון.<br>
+                    🥜 16 שקדים טבעיים / 4 אגוזי מלך / 20 גר' שוקולד מריר 70%.
+                </p>
+            </div>
+
+            <div class="card p-6 border-r-8 border-green-400">
+                <h3 class="text-lg font-black green-text mb-3">ארוחה 2</h3>
+                <p class="text-sm leading-7 text-gray-700 italic">
+                    🍚 155 גר' אורז מבושל + 200 גר' ירקות.<br>
+                    🍗 120 גר' חזה עוף/דג לבן + 50 גר' אבוקדו / 16 שקדים / 20 גר' טחינה.<br>
+                    🍔 או: 180 גר' פרגיות / סלמון / בקר רזה (עד 10%).
+                </p>
+            </div>
+
+            <div class="card p-6">
+                <h3 class="text-lg font-black pink-text mb-4">ארוחה 3</h3>
+                <div class="p-3 bg-pink-50/50 rounded-2xl space-y-3 mb-4">
+                    <p class="text-xs font-black pink-text uppercase tracking-widest">חלבון לבחירה:</p>
+                    <p class="text-sm font-bold text-gray-700">• 2 ביצים שלמות + 3 לבנים / חצי קוטג' 3%.</p>
+                    <p class="text-sm font-bold text-gray-700">• ביצה שלמה + סרדינים / טונה בשמן.</p>
+                </div>
+                <p class="text-sm text-gray-700 italic">🥑 50 גר' אבוקדו / 15 גר' חמאת בוטנים טבעית.</p>
+            </div>
+
+            <div class="card p-6 border-r-8 border-pink-400 text-right">
+                <h3 class="text-lg font-black pink-text mb-3">ארוחה 4</h3>
+                <p class="text-sm leading-7 text-gray-700 italic">
+                    🥣 35 גר' שיבולת שועל + 50 גר' אוכמניות.<br>
+                    🍫 10 גר' שוקולד מריר 70% / חמאת בוטנים טבעית / 8 שקדים.<br>
+                    🥛 35 גר' אבקת חלבון / משקה חלבון / יוגורט מולר 25.
+                </p>
+            </div>
+        </div>
+
+        <!-- Metabolic Tab Content -->
+        <div id="content-metabolic" class="hidden space-y-6">
+            <div class="card metabolic-gradient p-8 text-center">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-pink-100">
+                    <span class="text-4xl">✨</span>
+                </div>
+                <h2 class="text-2xl font-black text-pink-700 mb-4 tracking-tighter">הארוחה המטאבולית</h2>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    ביום של האימון המטאבולי, נאכל ארוחה אחת מפנקת (כ-800 קלוריות) <br class="hidden md:block"> 
+                    <span class="font-bold underline decoration-pink-300">במקום</span> ארוחות 1+2 או ארוחה 1 + אחרי אימון.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Option 1: Golda -->
+                <div class="card p-6 border-t-8 border-[#ff85b2]">
+                    <div class="text-3xl mb-4">🍦</div>
+                    <h3 class="text-lg font-black pink-text mb-2">גולדה</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        יוגורט בינוני + תוספות שוקולד/פירות + סילאן/דבש. <br>
+                        <span class="text-xs font-bold text-red-400 italic underline">להימנע מחלבה/פיצוחים.</span>
+                    </p>
+                    <p class="mt-4 text-xs font-bold text-green-600">בצד: משקה חלבון פרו.</p>
+                </div>
+
+                <!-- Option 2: Sushi -->
+                <div class="card p-6 border-t-8 border-[#ff85b2]">
+                    <div class="text-3xl mb-4">🍣</div>
+                    <h3 class="text-lg font-black pink-text mb-2">סושי</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        3 רולים לא מטוגנים. <br>
+                        <span class="text-xs font-bold text-gray-500">רטבים: רק טריאקי.</span> <br>
+                        <span class="text-xs font-bold text-red-400 italic underline">להימנע מספייסי מיונז.</span>
+                    </p>
+                </div>
+
+                <!-- Option 3: Burger -->
+                <div class="card p-6 border-t-8 border-[#ff85b2]">
+                    <div class="text-3xl mb-4">🍔</div>
+                    <h3 class="text-lg font-black pink-text mb-2">המבורגר</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        מגה צ'יקן סטייק או המבורגר בלחמניה. <br>
+                        <span class="text-xs font-bold text-red-400 italic underline">ללא צ'יפס וללא מיונז.</span>
+                    </p>
+                    <p class="mt-4 text-xs font-bold text-pink-400 tracking-tight">ניתן לשלב קינוח עד 200 קל'.</p>
+                </div>
+            </div>
+
+            <div class="card p-6 bg-pink-50/30 border border-dashed border-pink-200">
+                <p class="text-xs font-bold text-pink-600 leading-relaxed text-center">
+                    הארוחה המטאבולית נועדה לתת "בוסט" לחילוף החומרים שלך תוך כדי הנאה ממאכלים שאת אוהבת. <br>
+                    הקפידי על הכמויות ועל הימנעות משומנים מיותרים (מיונז/טיגון) כדי לשמור על האפקטיביות!
+                </p>
+            </div>
+        </div>
+
+        <!-- Water Section -->
+        <section class="max-w-2xl mx-auto mt-10">
+            <div class="water-highlight p-8 rounded-[40px] shadow-xl text-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform"><span class="text-8xl">💧</span></div>
+                <h3 class="text-3xl font-black text-blue-900 mb-2 relative italic tracking-tight">יעד מים יומי: <span id="water-goal-text">3-4 ליטר</span></h3>
+                <p class="text-blue-700 text-sm font-bold mb-6 relative">תזכורת: מומלץ להוסיף מלח הימלאיה ורוד לכל ארוחה 🧂</p>
+                <div class="flex flex-wrap justify-center gap-3 relative">
+                    <span class="bg-white/80 px-5 py-2 rounded-2xl text-xs font-black text-blue-800 shadow-sm">2 כוסות בבוקר</span>
+                    <span class="bg-white/80 px-5 py-2 rounded-2xl text-xs font-black text-blue-800 shadow-sm">2-3 כוסות בכל ארוחה</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="max-w-2xl mx-auto bg-white rounded-[40px] p-8 shadow-sm border border-pink-100 mb-10">
+            <h4 class="text-center font-black text-pink-500 mb-8 flex items-center justify-center gap-3 text-lg italic uppercase tracking-widest">
+                <span>❤️</span> דגשים חשובים
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-[#fdf2f8]/50 p-5 rounded-3xl border border-pink-50">
+                    <p class="text-xs font-black text-pink-400 uppercase tracking-widest mb-3 underline decoration-pink-100 italic">סדר הארוחות</p>
+                    <p id="meal-order-text" class="text-sm leading-relaxed text-gray-600 font-medium">ניתן לשנות את סדר הארוחות בהתאם ללו"ז, למעט הארוחות של לפני ואחרי אימון.</p>
+                </div>
+                <div class="bg-green-50/30 p-5 rounded-3xl border border-green-50">
+                    <p class="text-xs font-black text-green-400 uppercase tracking-widest mb-3 underline decoration-green-100 italic">חופשי בתפריט</p>
+                    <p class="text-sm leading-relaxed text-gray-600 font-medium">תבלינים (מלח, פלפל, שום), סטיביה ותרסיס שמן. חלב שקדים עד 200 מ"ל ביום.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const stats = {
+            training: { 
+                cal: '1,630', p: '155 ג\'', c: '175 ג\'', f: '40 ג\'', 
+                water: '3-4 ליטר', 
+                tip: 'ניתן לשנות את סדר הארוחות בהתאם ללו"ז, למעט הארוחות של לפני ואחרי אימון.'
+            },
+            rest: { 
+                cal: '1,500', p: '130 ג\'', c: '100 ג\'', f: '60 ג\'', 
+                water: '2.5-3.5 ליטר',
+                tip: 'ניתן לשנות את סדר הארוחות בהתאם ללו"ז.'
+            },
+            metabolic: {
+                cal: '~800*', p: 'משתנה', c: 'משתנה', f: 'מופחת',
+                water: '3-4 ליטר',
+                tip: 'הארוחה המטאבולית מחליפה ארוחות קיימות בתפריט האימון.'
+            }
+        };
+
+        function showDay(day) {
+            const trainingContent = document.getElementById('content-training');
+            const restContent = document.getElementById('content-rest');
+            const metabolicContent = document.getElementById('content-metabolic');
+            const statsSection = document.getElementById('stats-section');
+            
+            const tabs = ['training', 'rest', 'metabolic'];
+            
+            tabs.forEach(t => {
+                const tabBtn = document.getElementById('tab-' + t);
+                const content = document.getElementById('content-' + t);
+                
+                if (t === day) {
+                    tabBtn.classList.add('tab-active');
+                    tabBtn.classList.remove('text-gray-400');
+                    content.classList.remove('hidden');
+                } else {
+                    tabBtn.classList.remove('tab-active');
+                    tabBtn.classList.add('text-gray-400');
+                    content.classList.add('hidden');
+                }
+            });
+
+            // Update stats
+            document.getElementById('stat-calories').innerText = stats[day].cal;
+            document.getElementById('stat-protein').innerText = stats[day].p;
+            document.getElementById('stat-carbs').innerText = stats[day].c;
+            document.getElementById('stat-fat').innerText = stats[day].f;
+            document.getElementById('water-goal-text').innerText = stats[day].water;
+            document.getElementById('meal-order-text').innerText = stats[day].tip;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
